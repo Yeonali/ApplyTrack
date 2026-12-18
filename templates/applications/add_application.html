@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Application | ApplyTrack</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --paper: #f5f3ed;
+            --surface: #fffefa;
+            --ink: #252820;
+            --muted: #85877e;
+            --green: #526b50;
+            --line: #e6e3da;
+            --soft-green: #edf1e9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            padding: 55px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 55px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: var(--green);
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--green);
+        }
+
+        .heading {
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 5vw, 46px);
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 38px;
+        }
+
+        .form-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .form-fields p {
+            margin-bottom: 22px;
+        }
+
+        .form-fields label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #55584e;
+        }
+
+        .form-fields input,
+        .form-fields select,
+        .form-fields textarea {
+            width: 100%;
+            padding: 13px 14px;
+            background: #fffefa;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .form-fields input:focus,
+        .form-fields select:focus,
+        .form-fields textarea:focus {
+            border-color: var(--green);
+        }
+
+        .form-fields textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-fields .helptext {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .form-fields ul.errorlist {
+            color: #a65b4e;
+            font-size: 11px;
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-top: 1px solid var(--line);
+            padding-top: 25px;
+            margin-top: 10px;
+        }
+
+        .save-button {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 14px 23px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .save-button:hover {
+            background: #40563e;
+        }
+
+        .cancel-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .cancel-link:hover {
+            color: var(--ink);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 30px 16px;
+            }
+
+            .form-card {
+                padding: 24px 19px;
+            }
+
+            .topbar {
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="topbar">
+        <div class="brand">apply<span>track.</span></div>
+        <a href="{% url 'dashboard' %}" class="back-link">← Back to dashboard</a>
+    </header>
+
+    <section class="heading">
+        <div class="eyebrow">Your career workspace / New entry</div>
+        <h1>Add an opportunity.</h1>
+        <p class="description">
+            Every opportunity has a place here. Add the details below
+            and keep your application journey organised.
+        </p>
+    </section>
+
+    <main class="form-card">
+
+        <h2 class="form-heading">Application details</h2>
+        <p class="form-subtitle">
+            Fields marked by Django validation are required.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="save-button">
+                    Save application →
+                </button>
+
+                <a href="{% url 'dashboard' %}" class="cancel-link">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>
